@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Club Membership Registration</title>
+  <style>
+    label{display:block;margin:8px 0}
+    .box{max-width:420px}
+    .row{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>Club Membership Registration</h2>
+
+  <form class="box" method="post" action="/insert">
+    <label>User ID (for View/Update/Delete)
+      <input type="number" name="userId" min="1" />
+    </label>
+
+    <label>First Name * <input type="text" name="firstName" required></label>
+    <label>Last Name * <input type="text" name="lastName" required></label>
+    <label>Email * <input type="email" name="email" required></label>
+    <label>Date of Birth * <input type="date" name="dob" required></label>
+
+    <label>Gender:
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other" checked> Other
+    </label>
+
+    <label>Membership:
+      <input type="radio" name="membership" value="Regular" checked> Regular
+      <input type="radio" name="membership" value="Premium"> Premium
+    </label>
+
+    <label>Interests:
+      <input type="checkbox" name="interests[]" value="Events"> Events
+      <input type="checkbox" name="interests[]" value="Volunteering"> Volunteering
+      <input type="checkbox" name="interests[]" value="Workshops"> Workshops
+    </label>
+
+    <label>Country:
+      <select name="country">
+        <option>Canada</option><option>USA</option><option>UK</option>
+      </select>
+    </label>
+
+    <div class="row">
+      <!-- Insert/Update need validation; View/Delete skip validation -->
+      <button type="submit" formaction="/insert" formmethod="post">Insert</button>
+      <button type="submit" formaction="/view" formmethod="get" formnovalidate>View</button>
+      <button type="submit" formaction="/update" formmethod="post">Update</button>
+      <button type="submit" formaction="/delete" formmethod="post" formnovalidate>Delete</button>
+      <button type="reset">Clear</button>
+    </div>
+  </form>
+</body>
+</html>
